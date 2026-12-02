@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review VaultPeek PRs and local changes for production-readiness risks.
+description: Review VaultPeek PRs and local changes for production-readiness risks. Use when asked to review a VaultPeek diff or PR, or before recommending a merge.
 ---
 
 # Review

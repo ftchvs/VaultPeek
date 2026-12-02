@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Create one focused VaultPeek commit with validation evidence.
+description: Create one focused VaultPeek commit with validation evidence. Use when a VaultPeek slice is done and validated and needs committing.
 ---
 
 # Commit

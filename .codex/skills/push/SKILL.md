@@ -1,6 +1,6 @@
 ---
 name: push
-description: Publish a VaultPeek branch, open/update a PR, and merge only through the safe gate.
+description: Publish a VaultPeek branch, open/update a PR, and merge only through the safe gate. Use after approval to push, open a PR, or land a VaultPeek change.
 ---
 
 # Push

@@ -1,6 +1,6 @@
 ---
 name: vaultpeek-production-loop
-description: Keep VaultPeek moving through multi-hour production-readiness improvement loops.
+description: Keep VaultPeek moving through multi-hour production-readiness improvement loops. Use when asked to keep improving VaultPeek, make it production ready, or run /goal.
 ---
 
 # VaultPeek Production Loop
@@ -24,8 +24,11 @@ menu-bar instrument over new feature breadth.
 - Merge only after local gates pass, GitHub checks are green, review feedback is
   addressed, and a final safety read finds no secrets, real financial data,
   generated artifacts, or local-first boundary violations.
-- Do not add hosted backend, telemetry, cloud sync, multi-user support,
-  budgeting workflows, or cloud AI over private transaction data.
+- Do not add hosted backend, telemetry, cloud sync, multi-user support, or
+  cloud AI over private transaction data.
+- Do not grow past the shipped category budgets into full budgeting
+  workflows (envelope budgeting, bill reminders, goal coaching). See
+  `GOAL.md` and `PRD.md` non-goals.
 - Keep optional AI local-only, off by default, explainable, reversible, and
   non-blocking when no local model runtime is configured.
 - Do not overclaim security. If tokens are stored in SQLite, say that plainly.
@@ -51,23 +54,20 @@ menu-bar instrument over new feature breadth.
 7. Report progress with branch, task IDs, changed files, validation, warnings,
    PR/check/merge status, and next slice.
 
-## Preferred Next Slice
+## Picking The Next Slice
 
-When no focus is supplied, implement the RepoBar-style finance dashboard:
+When no focus is supplied, read `GOAL.md` ("Current Slash-Goal Direction",
+"Design Improvements To Implement", then "Worth Implementing") and pick the
+first item that is not already in `Sources/`. Check the code before starting:
+do not rebuild shipped work.
 
-- study `https://repobar.app`, `https://github.com/steipete/RepoBar`, and the
-  local reference clone at `<your-local-RepoBar-clone>` when
-  available,
-- lead the popover with a GitHub-style daily spend/cashflow heatmap,
-- add All/Cash/Credit/Savings/Debt/Status filters,
-- show checking, savings, credit cards, loans, and other accounts as compact
-  rows with balance/utilization/status/freshness,
-- open a focused account/card detail surface from a selected row,
-- keep finance semantics explicit and avoid full budgeting workflows.
+Already shipped (as of 2026-12-02), so do not re-implement:
 
-After that, continue with trust-first local data controls:
+- the GitHub-style heatmap popover header (`MainPopover`),
+- All/Cash/Credit/Savings/Debt/Investments/Status filters (`DashboardNavBand`),
+- the account/card detail surface (`AccountDetailFlyout`),
+- confirmation-gated "Reset Local Data" in Settings (`SettingsView`),
+- category budgets and the Budgets workspace.
 
-- show the local data directory (default `~/.vaultpeek/`) in Settings,
-- add copy/reveal actions if practical,
-- add confirmation-gated reset/delete local data,
-- explain what local reset does and does not remove.
+Use `https://repobar.app` and `https://github.com/steipete/RepoBar` as visual
+references when a slice touches the popover layout.
